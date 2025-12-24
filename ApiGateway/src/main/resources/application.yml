@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_FIRST
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+
+      routes:
+        - id: order-service-ws
+          uri: ws://order-service:8081
+          predicates:
+            - Path=/ws/**
+            - Header=Upgrade, websocket
+
+        - id: order-service-sockjs-http
+          uri: http://order-service:8081
+          predicates:
+            - Path=/ws/**
+
+        - id: order-service-api
+          uri: http://order-service:8081
+          predicates:
+            - Path=/api/orders/**
+
+        - id: payment-service-api
+          uri: http://payment-service:8082
+          predicates:
+            - Path=/api/payments/**

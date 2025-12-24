@@ -1,0 +1,17 @@
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; padding-top: 50px; }
+.container { width: 400px; }
+.card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+h1 { text-align: center; color: #333; }
+input { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;}
+button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 10px;}
+button:hover { background: #0056b3; }
+button:disabled { background: #ccc; }
+.status-online { color: green; font-weight: bold; margin-top: 10px;}
+.status-offline { color: red; margin-top: 10px;}
+
+/* Toast Notifications */
+#toast-container { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+.toast { padding: 15px 20px; margin-bottom: 10px; border-radius: 4px; color: white; min-width: 250px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); opacity: 1; transition: opacity 0.5s ease; }
+.info { background-color: #2196F3; }
+.success { background-color: #4CAF50; }
+.error { background-color: #f44336; }
